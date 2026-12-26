@@ -1,0 +1,10 @@
+.avatar { width: 96rpx; height: 96rpx; border-radius: 50%; background: #D5F4E9; border: 3rpx solid #23554C; }
+.stat { text-align: center; padding: 20rpx 8rpx; }
+.stat .h3 { font-size: 36rpx; }
+.menu { padding: 8rpx 24rpx; }
+.menu-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx 0; border-bottom: 2rpx solid rgba(35,85,76,.12);
+}
+.menu-row:last-child { border-bottom: none; }
+.admin-card { background: #FFF9EE; }

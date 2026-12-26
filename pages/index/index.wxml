@@ -1,0 +1,75 @@
+<view class="page hero home">
+  <view class="deco-star" style="right:180rpx;top:24rpx;font-size:26rpx">✦</view>
+  <view class="deco-star" style="right:48rpx;top:94rpx;font-size:20rpx;color:#7CC4F0">★</view>
+
+  <view class="between header">
+    <view>
+      <view class="h2">咖啡工位</view>
+      <view class="tiny muted mt8">喝一杯，解锁你的移动办公室</view>
+    </view>
+    <image class="art" src="/assets/logo.svg" mode="aspectFit" />
+  </view>
+  <image class="mascot" src="/assets/equip-cat.svg" mode="aspectFit" />
+
+  <view class="card mt16 workspace-card">
+    <view class="between">
+      <text class="chip chip-green">● 当前工位 · 已解锁</text>
+      <text class="tiny muted">{{currentStore.district}}</text>
+    </view>
+    <view class="row mt12">
+      <view class="flex1">
+        <view class="h3">{{currentStore.name}}</view>
+        <view class="small muted mt8">{{currentStore.workspaceName}}</view>
+        <view class="tiny muted mt8">插座 · WiFi · 安静办公</view>
+      </view>
+      <image class="art" src="/assets/equip-plant.svg" mode="aspectFit" />
+    </view>
+  </view>
+
+  <view class="row stats mt12">
+    <view class="card card-sm stat flex1" bindtap="goPoints">
+      <view class="h3 accent">{{user.pointsBalance}}</view>
+      <view class="tiny muted">我的积分</view>
+    </view>
+    <view class="card card-sm stat flex1">
+      <view class="h3">{{user.unlockedStores.length}}</view>
+      <view class="tiny muted">已解锁门店</view>
+    </view>
+    <view class="card card-sm stat flex1" bindtap="goWorkspace">
+      <view class="h3">{{user.ownedEquipment.length}}</view>
+      <view class="tiny muted">已拥有装备</view>
+    </view>
+  </view>
+
+  <view class="row actions mt12">
+    <view class="btn flex1 mr12" bindtap="goCheckin">到店打卡</view>
+    <view class="btn btn-ghost" style="width:190rpx" bindtap="goMap">城市地图</view>
+  </view>
+
+  <view class="card mt16">
+    <view class="between">
+      <text class="h3">今日任务</text>
+      <text class="tiny muted">{{doneTaskCount}} / {{tasks.length}} 已完成</text>
+    </view>
+    <view class="task-row" wx:for="{{tasks}}" wx:key="taskId">
+      <view class="flex1">
+        <view class="small bold">{{item.title}}</view>
+        <view class="tiny muted mt8">{{item.progress >= item.target ? '已完成，积分已到账' : '进度 ' + item.progress + ' / ' + item.target}}</view>
+      </view>
+      <view wx:if="{{item.progress >= item.target}}" class="chip chip-green">+{{item.rewardPoints}} 已完成</view>
+      <view wx:elif="{{item.taskId === 'task_quiet'}}" class="chip chip-coral" data-task="{{item.taskId}}" bindtap="onCompleteTask">+{{item.rewardPoints}} 完成</view>
+      <view wx:else class="chip">{{item.progress}} / {{item.target}}</view>
+    </view>
+  </view>
+
+  <view class="card mt12 between" bindtap="goWorkspace">
+    <view class="row">
+      <image class="art-sm mr12" src="/assets/equip-window.svg" mode="aspectFit" />
+      <view>
+        <view class="h3">我的虚拟工位</view>
+        <view class="tiny muted">已摆放 {{user.equippedItems.length}} 件装备</view>
+      </view>
+    </view>
+    <text class="small accent bold">去布置 ›</text>
+  </view>
+</view>

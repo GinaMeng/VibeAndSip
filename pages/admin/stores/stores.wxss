@@ -1,0 +1,12 @@
+.live-dot { display: inline-block; width: 14rpx; height: 14rpx; border-radius: 50%; background: #2BA583; box-shadow: 0 0 0 6rpx rgba(43,165,131,.2); margin-right: 8rpx; }
+.stat { text-align: center; padding: 18rpx 8rpx; }
+.stat .h3 { font-size: 34rpx; }
+.green { color: #2BA583; }
+.search { padding: 12rpx 22rpx; }
+.search-input { margin-left: 12rpx; font-size: 24rpx; }
+.ph { color: #8CB7AD; }
+.store-list { padding: 4rpx 24rpx; }
+.store-row { padding: 20rpx 0; border-bottom: 2rpx solid rgba(35,85,76,.12); }
+.store-row:last-child { border-bottom: none; }
+.sw { transform: scale(0.78); }
+.edit-row { margin-top: 10rpx; }

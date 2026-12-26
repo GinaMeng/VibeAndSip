@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="between">
+    <view>
+      <view class="h2">规则配置</view>
+      <view class="tiny muted mt8">打卡 · 积分 · 装备，保存后即时生效</view>
+    </view>
+    <text class="chip chip-green"><text class="live-dot"></text> 已同步</text>
+  </view>
+
+  <view class="row tabs mt12">
+    <view class="chip tab {{activeTab === 'checkin' ? 'chip-on' : ''}}" data-tab="checkin" bindtap="onTab">打卡规则</view>
+    <view class="chip tab {{activeTab === 'points' ? 'chip-on' : ''}}" data-tab="points" bindtap="onTab">积分规则</view>
+    <view class="chip tab {{activeTab === 'equipment' ? 'chip-on' : ''}}" data-tab="equipment" bindtap="onTab">装备配置</view>
+  </view>
+
+  <view class="card mt12" wx:if="{{activeTab === 'checkin'}}">
+    <view class="h3">打卡方式</view>
+    <view class="rule-row"><text>地理围栏内手动打卡</text><switch checked="true" color="#35B896" disabled="true" /></view>
+    <view class="rule-row"><text>围栏半径（米）</text><input class="num-input" type="number" value="{{rules.checkin.geofenceRadius}}" data-field="geofenceRadius" bindinput="onCheckinInput" /></view>
+    <view class="rule-row"><text>同门店每日限打卡</text><input class="num-input" type="number" value="{{rules.checkin.dailyLimitPerStore}}" data-field="dailyLimitPerStore" bindinput="onCheckinInput" /></view>
+    <view class="rule-row"><text>每分钟最多核销式操作</text><input class="num-input" type="number" value="{{rules.checkin.maxPerMinute}}" data-field="maxPerMinute" bindinput="onCheckinInput" /></view>
+    <view class="rule-row"><text>允许演示模式模拟到店</text><switch checked="{{rules.checkin.simulateEnabled}}" color="#35B896" data-field="simulateEnabled" bindchange="onCheckinSwitch" /></view>
+  </view>
+
+  <view class="card mt12" wx:if="{{activeTab === 'points'}}">
+    <view class="between"><text class="h3">积分规则</text><text class="tiny accent bold">保存即生效</text></view>
+    <view class="rule-row"><text>到店手动打卡</text><view class="row"><text class="accent bold">+</text><input class="num-input" type="number" value="{{rules.points.checkin}}" data-field="checkin" bindinput="onPointInput" /></view></view>
+    <view class="rule-row"><text>首次解锁新门店</text><view class="row"><text class="accent bold">+</text><input class="num-input" type="number" value="{{rules.points.newStore}}" data-field="newStore" bindinput="onPointInput" /></view></view>
+    <view class="rule-row"><text>连续打卡 3 天额外</text><view class="row"><text class="accent bold">+</text><input class="num-input" type="number" value="{{rules.points.streak3}}" data-field="streak3" bindinput="onPointInput" /></view></view>
+    <view class="rule-row"><text>安静办公 2 小时</text><view class="row"><text class="accent bold">+</text><input class="num-input" type="number" value="{{rules.points.quietWork}}" data-field="quietWork" bindinput="onPointInput" /></view></view>
+  </view>
+
+  <view class="card mt12" wx:if="{{activeTab === 'equipment'}}">
+    <view class="between"><text class="h3">装备解锁条件</text><text class="tiny accent bold">点击修改</text></view>
+    <view class="equip-row" wx:for="{{equipment}}" wx:key="id" data-id="{{item.id}}" bindtap="onEditEquipment">
+      <image class="equip-icon" src="{{item.asset}}" mode="aspectFit" />
+      <view class="flex1">
+        <view class="small bold">{{item.name}}</view>
+        <view class="tiny muted mt8">{{item.unlockCondition.text}}</view>
+      </view>
+      <text class="tiny accent bold">编辑 ›</text>
+    </view>
+  </view>
+
+  <view class="btn btn-block mt16" bindtap="onSave">保存并同步到用户端</view>
+  <view class="btn btn-ghost btn-block mt12" bindtap="onExport">导出数据到 GitHub</view>
+</view>

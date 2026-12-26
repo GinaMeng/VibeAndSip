@@ -1,0 +1,17 @@
+{
+  "condition": {
+    "miniprogram": {
+      "list": [
+        { "name": "首页", "pathName": "pages/index/index", "query": "", "scene": null, "launchMode": "default" },
+        { "name": "城市工位地图", "pathName": "pages/map/map", "query": "", "scene": null, "launchMode": "default" },
+        { "name": "虚拟工位", "pathName": "pages/workspace/workspace", "query": "", "scene": null, "launchMode": "default" },
+        { "name": "个人中心", "pathName": "pages/profile/profile", "query": "", "scene": null, "launchMode": "default" },
+        { "name": "门店详情", "pathName": "pages/store/store", "query": "id=store_01", "scene": null, "launchMode": "default" },
+        { "name": "打卡成功", "pathName": "pages/checkin-success/checkin-success", "query": "", "scene": null, "launchMode": "default" },
+        { "name": "积分明细", "pathName": "pages/points/points", "query": "", "scene": null, "launchMode": "default" },
+        { "name": "门店实时看板", "pathName": "pages/admin/stores/stores", "query": "", "scene": null, "launchMode": "default" },
+        { "name": "规则配置", "pathName": "pages/admin/rules/rules", "query": "", "scene": null, "launchMode": "default" }
+      ]
+    }
+  }
+}

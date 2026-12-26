@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="between"><text class="h2">积分明细</text><text class="chip">规则说明 ›</text></view>
+
+  <view class="card center balance mt12">
+    <view class="tiny muted">当前可用积分</view>
+    <view class="balance-num">{{user.pointsBalance}}</view>
+    <view class="tiny muted">累计获得 {{user.totalEarned}} · 累计使用 {{user.totalSpent}}</view>
+  </view>
+
+  <view class="card mt12">
+    <view class="h3">积分规则</view>
+    <view class="rule-row"><text>到店手动打卡</text><text class="accent bold">+{{rules.points.checkin}} / 次</text></view>
+    <view class="rule-row"><text>首次解锁新门店</text><text class="accent bold">+{{rules.points.newStore}} / 店</text></view>
+    <view class="rule-row"><text>连续打卡 3 天</text><text class="accent bold">额外 +{{rules.points.streak3}}</text></view>
+    <view class="rule-row"><text>安静办公 2 小时</text><text class="accent bold">+{{rules.points.quietWork}} / 次</text></view>
+  </view>
+
+  <view class="h3 mt16">收支记录</view>
+  <view class="card mt8 ledger">
+    <view class="rule-row" wx:for="{{records}}" wx:key="id">
+      <view class="row">
+        <view class="dot" style="background:{{item.change >= 0 ? '#35B896' : '#FF8F70'}}"></view>
+        <view>
+          <view class="small bold">{{item.source}}</view>
+          <view class="tiny muted mt8">{{item.time}} · {{item.remark}}</view>
+        </view>
+      </view>
+      <text class="bold {{item.change >= 0 ? 'accent' : 'muted'}}">{{item.change >= 0 ? '+' : ''}}{{item.change}}</text>
+    </view>
+  </view>
+
+  <view class="tiny muted center mt16">{{rules.notice}}</view>
+</view>

@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/map/map",
+    "pages/workspace/workspace",
+    "pages/profile/profile",
+    "pages/store/store",
+    "pages/checkin-success/checkin-success",
+    "pages/points/points",
+    "pages/admin/stores/stores",
+    "pages/admin/rules/rules"
+  ],
+  "window": {
+    "navigationBarTitleText": "咖啡工位",
+    "navigationBarBackgroundColor": "#F7FDFB",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#E5F7F1",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#6B9F94",
+    "selectedColor": "#23554C",
+    "backgroundColor": "#F7FDFB",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/map/map", "text": "地图" },
+      { "pagePath": "pages/workspace/workspace", "text": "装备" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

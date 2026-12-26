@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="h2">我的</view>
+
+  <view class="card row mt12">
+    <image class="avatar mr12" src="/assets/equip-cat.svg" mode="aspectFit" />
+    <view class="flex1">
+      <view class="h3">{{user.nickname}}</view>
+      <view class="tiny muted mt8">Lv.{{user.level}} {{user.levelName}}</view>
+    </view>
+    <text class="chip chip-green">打卡 {{user.consecutiveDays}} 天</text>
+  </view>
+
+  <view class="row mt12">
+    <view class="card card-sm stat flex1 mr12" bindtap="goPoints">
+      <view class="h3 accent">{{user.pointsBalance}}</view><view class="tiny muted">积分</view>
+    </view>
+    <view class="card card-sm stat flex1 mr12" bindtap="goMap">
+      <view class="h3">{{user.unlockedStores.length}}</view><view class="tiny muted">已解锁门店</view>
+    </view>
+    <view class="card card-sm stat flex1" bindtap="goWorkspace">
+      <view class="h3">{{user.ownedEquipment.length}}</view><view class="tiny muted">已拥有装备</view>
+    </view>
+  </view>
+
+  <view class="card menu mt12">
+    <view class="menu-row" bindtap="goPoints">
+      <text class="small bold">● 我的打卡与印章</text><text class="tiny muted">{{user.stampCount}} 枚 ›</text>
+    </view>
+    <view class="menu-row" bindtap="goWorkspace">
+      <text class="small bold">✦ 装备库与徽章</text><text class="tiny muted">{{user.ownedEquipment.length}} 件 ›</text>
+    </view>
+    <view class="menu-row" bindtap="goHome">
+      <text class="small bold">◷ 任务中心</text><text class="tiny muted">进行中 ›</text>
+    </view>
+    <view class="menu-row" bindtap="goPoints">
+      <text class="small bold">▤ 积分规则与有效期</text><text class="tiny muted">›</text>
+    </view>
+    <view class="menu-row" bindtap="onFeedback">
+      <text class="small bold">◌ 客服与反馈</text><text class="tiny muted">›</text>
+    </view>
+    <view class="menu-row" bindtap="onAgreement">
+      <text class="small bold">▣ 用户协议 / 隐私政策</text><text class="tiny muted">›</text>
+    </view>
+    <view class="menu-row" bindtap="onLogout">
+      <text class="small bold">⚙ 账号注销</text><text class="tiny muted">›</text>
+    </view>
+  </view>
+
+  <view class="card admin-card mt12" wx:if="{{user.isAdmin}}">
+    <view class="between"><text class="h3">管理员入口</text><text class="chip chip-coral">ADMIN</text></view>
+    <view class="row mt12">
+      <view class="btn flex1 mr12" bindtap="goAdminStores">门店实时看板</view>
+      <view class="btn btn-ghost flex1" bindtap="goAdminRules">规则配置</view>
+    </view>
+  </view>
+
+  <view class="tiny muted center mt16">咖啡工位 · 喝一杯，解锁你的移动办公室</view>
+</view>

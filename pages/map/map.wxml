@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="h2">城市工位地图</view>
+  <view class="card card-sm row mt12 search">
+    <text class="muted small">⌕</text>
+    <input class="flex1 search-input" placeholder="搜索门店 / 商圈 / 工位名" value="{{keyword}}" bindinput="onSearch" placeholder-class="ph" />
+  </view>
+
+  <scroll-view class="filters" scroll-x="true">
+    <view class="filter-row">
+      <view wx:for="{{filters}}" wx:key="name" class="chip filter-chip {{item.active ? 'chip-on' : ''}}" data-name="{{name}}" bindtap="onFilter">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="map mt12">
+    <view class="map-road road-a"></view>
+    <view class="map-road road-b"></view>
+    <view class="map-road road-c"></view>
+    <view class="map-block blk-a"></view>
+    <view class="map-block blk-b"></view>
+    <text class="map-label" style="left:24rpx;top:20rpx">静安寺商圈</text>
+    <text class="map-label" style="right:24rpx;bottom:24rpx">愚园路</text>
+    <view class="me"></view>
+    <view wx:for="{{pins}}" wx:key="id" class="pin {{item.featured ? 'pin-hot' : ''}}" style="left:{{item.x}}rpx;top:{{item.y}}rpx" data-id="{{item.id}}" bindtap="openStore">
+      <text class="pin-dot"></text><text>{{item.shortName}}</text>
+    </view>
+  </view>
+
+  <view class="between mt16">
+    <text class="h3">附近工位</text>
+    <text class="tiny muted">{{stores.length}} 家门店</text>
+  </view>
+
+  <view class="card card-sm store-item mt8" wx:for="{{stores}}" wx:key="id" data-id="{{item.id}}" bindtap="openStore">
+    <view class="row">
+      <image class="store-cover mr12" src="{{item.cover}}" mode="aspectFit" />
+      <view class="flex1">
+        <view class="h3">{{item.name}}</view>
+        <view class="tiny muted mt8">{{item.distanceText}} · {{item.tagText}}</view>
+      </view>
+      <view class="center">
+        <view class="tiny accent bold">+{{item.rewardPoints}} 积分</view>
+        <view class="chip {{item.statusChipClass}} mt8">{{item.statusText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{stores.length === 0}}" class="card mt16 center muted small">没有符合条件的门店，换个筛选试试～</view>
+</view>

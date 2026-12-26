@@ -1,0 +1,11 @@
+{
+  "appid": "touristappid",
+  "projectname": "vibeandsip",
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  }
+}

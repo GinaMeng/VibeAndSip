@@ -1,0 +1,11 @@
+.success-bg {
+  background: linear-gradient(180deg, #FFE9D9 0%, #E5F7F1 38%, #E5F7F1 100%);
+}
+.mascot-left { position: absolute; left: 18rpx; top: 126rpx; width: 88rpx; height: 88rpx; transform: rotate(-12deg); }
+.mascot-right { position: absolute; right: 18rpx; top: 140rpx; width: 80rpx; height: 80rpx; transform: rotate(14deg); }
+.top { padding-top: 36rpx; }
+.stamp { width: 152rpx; height: 152rpx; transform: rotate(-10deg); }
+.points-card { padding: 28rpx 24rpx; }
+.points-num { font-size: 64rpx; font-weight: 800; color: #FF8F70; margin-top: 8rpx; }
+.stat { text-align: center; padding: 20rpx 8rpx; }
+.stat .h3 { font-size: 32rpx; }

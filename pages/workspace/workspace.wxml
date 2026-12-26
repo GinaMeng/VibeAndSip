@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="between">
+    <text class="h2">虚拟工位</text>
+    <text class="chip chip-green">已解锁 {{user.unlockedStores.length}} / {{totalStores}}</text>
+  </view>
+
+  <view class="card preview-card mt12" style="background:{{backgroundGradient}}">
+    <image class="bg-art" src="{{activeBackgroundAsset}}" mode="aspectFit" />
+    <view class="deco-star" style="left:20rpx;top:14rpx">✦</view>
+    <view class="deco-star" style="right:20rpx;top:18rpx;color:#7CC4F0">★</view>
+    <image wx:for="{{deskItems}}" wx:key="id" class="desk-item" style="left:{{item.x}}rpx;top:{{item.y}}rpx" src="{{item.asset}}" mode="aspectFit" />
+    <view class="preview-label">{{workspaceName}}</view>
+  </view>
+
+  <view class="row tabs mt12">
+    <view class="chip tab {{activeTab === 'equip' ? 'chip-on' : ''}}" data-tab="equip" bindtap="onTab">我的装备</view>
+    <view class="chip tab {{activeTab === 'background' ? 'chip-on' : ''}}" data-tab="background" bindtap="onTab">工位背景</view>
+    <view class="chip tab {{activeTab === 'badge' ? 'chip-on' : ''}}" data-tab="badge" bindtap="onTab">门店徽章</view>
+  </view>
+
+  <view class="equip-grid mt12">
+    <view class="card card-sm equip {{item.owned ? '' : 'locked'}} {{item.equipped ? 'equipped' : ''}}" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="onTapItem">
+      <view class="sticker equipped-tag" wx:if="{{item.equipped}}">已摆放</view>
+      <image class="equip-art" src="{{item.asset}}" mode="aspectFit" />
+      <view class="h3 mt8" style="font-size:26rpx">{{item.name}}</view>
+      <view class="tiny mt8 {{item.owned ? 'accent' : 'muted'}}">{{item.owned ? (item.equipped ? '点击收起' : '点击摆放') : item.unlockCondition.text}}</view>
+    </view>
+  </view>
+
+  <view class="card mt12 between">
+    <view>
+      <view class="small bold">已选择 {{equippedItems.length}} 件装备</view>
+      <view class="tiny muted">点击装备可摆放 / 收起</view>
+    </view>
+    <view class="btn" bindtap="onSave">保存布置</view>
+  </view>
+</view>

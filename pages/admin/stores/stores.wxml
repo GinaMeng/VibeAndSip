@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="between">
+    <view>
+      <view class="h2">门店实时看板</view>
+      <view class="tiny muted mt8"><text class="live-dot"></text> 实时同步 · 修改即时生效</view>
+    </view>
+    <text class="chip chip-green">管理员</text>
+  </view>
+
+  <view class="row mt12">
+    <view class="card card-sm stat flex1 mr12"><view class="h3 green">{{openCount}}</view><view class="tiny muted">营业中</view></view>
+    <view class="card card-sm stat flex1 mr12"><view class="h3">{{pausedCount}}</view><view class="tiny muted">暂停合作</view></view>
+    <view class="card card-sm stat flex1"><view class="h3 accent">{{todayTotal}}</view><view class="tiny muted">今日打卡</view></view>
+  </view>
+
+  <view class="card card-sm row mt12 search">
+    <text class="muted small">⌕</text>
+    <input class="flex1 search-input" placeholder="搜索门店 / 状态筛选" value="{{keyword}}" bindinput="onSearch" placeholder-class="ph" />
+  </view>
+
+  <view class="between mt16">
+    <text class="h3">门店状态</text>
+    <text class="tiny muted">开关即更新用户端</text>
+  </view>
+
+  <view class="card store-list mt8">
+    <view class="store-row" wx:for="{{stores}}" wx:key="id">
+      <view class="between">
+        <view class="flex1">
+          <view class="small bold">{{item.name}}</view>
+          <view class="tiny muted mt8">今日打卡 {{item.todayCheckins}} · {{item.updatedAt}}</view>
+          <view class="tiny muted mt8">{{item.tagText}}</view>
+        </view>
+        <view class="center">
+          <view class="chip {{item.status === 'open' ? 'chip-green' : 'chip-coral'}}">{{item.status === 'open' ? '营业中' : '暂停合作'}}</view>
+          <switch class="sw" checked="{{item.status === 'open'}}" color="#35B896" data-id="{{item.id}}" bindchange="onToggle" />
+        </view>
+      </view>
+      <view class="row edit-row">
+        <text class="tiny accent bold" data-id="{{item.id}}" data-name="{{item.name}}" data-tags="{{item.tags}}" bindtap="onEditTags">编辑标签</text>
+        <text class="tiny muted">·</text>
+        <text class="tiny accent bold" data-id="{{item.id}}" data-name="{{item.name}}" data-workspace="{{item.workspaceName}}" bindtap="onEditWorkspace">编辑工位名</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card mt12">
+    <view class="h3">实时动态</view>
+    <view class="tiny muted mt8" wx:for="{{activity}}" wx:key="*this">· {{item}}</view>
+  </view>
+
+  <view class="row mt12">
+    <view class="btn flex1 mr12" bindtap="onExport">导出数据到 GitHub</view>
+    <view class="btn btn-ghost" bindtap="onReset">重置演示</view>
+  </view>
+  <view class="tiny muted center mt12">数据保存在仓库 data/ 目录，导出后提交即可同步；本机修改即时生效</view>
+</view>

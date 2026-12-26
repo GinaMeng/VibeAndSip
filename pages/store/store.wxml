@@ -1,0 +1,46 @@
+<view class="page" wx:if="{{store}}">
+  <view class="card cover-card">
+    <image class="cover" src="{{store.cover}}" mode="aspectFit" />
+    <view class="sticker">CITY DESK</view>
+  </view>
+
+  <view class="card mt12">
+    <view class="between">
+      <text class="chip {{store.status === 'open' ? 'chip-green' : 'chip-coral'}}">{{store.status === 'open' ? '营业中 · 可打卡' : '暂停合作'}}</text>
+      <text class="tiny muted">今日打卡 {{store.todayCheckins}} 次</text>
+    </view>
+    <view class="h2 mt12">{{store.name}}</view>
+    <view class="small muted mt8">{{store.district}} · {{store.address}}</view>
+    <view class="small muted mt8">营业时间 {{store.businessHours}}</view>
+    <view class="row tags mt12">
+      <text class="chip tag" wx:for="{{store.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card mt12">
+    <view class="between">
+      <view>
+        <view class="h3">解锁工位：{{store.workspaceName}}</view>
+        <view class="tiny muted mt8">首次到店打卡可得 +{{store.rewardPoints}} 门店积分</view>
+      </view>
+      <image class="art-sm" src="{{store.workspaceBackground}}" mode="aspectFit" />
+    </view>
+  </view>
+
+  <view class="card mt12">
+    <view class="h3">到店手动打卡</view>
+    <view class="small muted mt8">需进入门店 {{radius}} 米地理围栏内，同一门店每日限打卡 {{dailyLimit}} 次。</view>
+    <view class="row mt12 geo-row">
+      <view class="flex1">
+        <view class="tiny muted">当前定位状态</view>
+        <view class="small bold mt8">{{geoText}}</view>
+      </view>
+      <text class="chip chip-green" wx:if="{{inRange}}">已在围栏内</text>
+      <text class="chip" wx:else>围栏外</text>
+    </view>
+    <view class="btn btn-block mt16" wx:if="{{store.status === 'open'}}" bindtap="onCheckin">我到店啦 · 手动打卡</view>
+    <view class="btn btn-block mt16" wx:else style="background:#B7CFC8;box-shadow:none">暂停合作，暂不可打卡</view>
+    <view class="btn btn-ghost btn-block mt12" wx:if="{{store.status === 'open'}}" bindtap="onSimulateCheckin">演示模式 · 模拟进入围栏打卡</view>
+    <view class="tiny muted center mt12">定位仅用于打卡校验，不记录轨迹；拒绝授权时可用演示模式体验流程</view>
+  </view>
+</view>

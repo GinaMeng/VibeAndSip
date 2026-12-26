@@ -1,0 +1,4 @@
+{
+  "desc": "咖啡工位小程序页面索引",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

@@ -1,0 +1,35 @@
+<view class="page success-bg" wx:if="{{result}}">
+  <view class="deco-star" style="left:60rpx;top:48rpx">✦</view>
+  <view class="deco-star" style="right:56rpx;top:96rpx;color:#7CC4F0">★</view>
+  <image class="mascot-left" src="/assets/equip-cat.svg" mode="aspectFit" />
+  <image class="mascot-right" src="/assets/equip-lamp.svg" mode="aspectFit" />
+
+  <view class="center top">
+    <image class="stamp" src="/assets/stamp.svg" mode="aspectFit" />
+    <view class="h2 mt12">打卡成功</view>
+    <view class="small muted mt8">{{result.storeName}} · {{result.workspaceName}}</view>
+    <view class="chip chip-green mt8" wx:if="{{result.isNewStore}}">✦ 解锁新门店</view>
+  </view>
+
+  <view class="card center mt16 points-card">
+    <view class="tiny muted">本次打卡获得</view>
+    <view class="points-num">+{{result.pointsEarned}} <text class="small">积分</text></view>
+    <view class="tiny muted" wx:if="{{result.streakBonus}}">含连续打卡 {{result.continuousDays}} 天奖励 +{{result.streakBonus}}</view>
+    <view class="chip chip-coral mt8" wx:for="{{result.newEquipment}}" wx:key="*this">解锁新装备：{{item}}</view>
+  </view>
+
+  <view class="row mt12">
+    <view class="card card-sm stat flex1 mr12"><view class="h3 accent">{{result.continuousDays}} 天</view><view class="tiny muted">连续打卡</view></view>
+    <view class="card card-sm stat flex1 mr12"><view class="h3">{{result.stampCount}} 枚</view><view class="tiny muted">咖啡印章</view></view>
+    <view class="card card-sm stat flex1"><view class="h3">{{result.unlockedStoreCount}} / {{result.totalStoreCount}}</view><view class="tiny muted">城市工位</view></view>
+  </view>
+
+  <view class="card mt12">
+    <view class="between"><text class="h3">今日任务进度</text><text class="tiny accent bold">{{doneTasks}} / {{result.tasks.length}}</text></view>
+    <view class="bar mt8"><view class="bar-fill" style="width:{{progressPercent}}%"></view></view>
+    <view class="tiny muted mt8">继续打卡、完成安静办公任务，解锁更多装备～</view>
+  </view>
+
+  <view class="btn btn-block mt16" bindtap="goWorkspace">去布置工位</view>
+  <view class="btn btn-ghost btn-block mt12" bindtap="goPoints">查看积分明细</view>
+</view>

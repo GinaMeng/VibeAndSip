@@ -1,0 +1,9 @@
+.balance { background: linear-gradient(135deg, #FFE9D9, #FFFFFF); padding: 34rpx 24rpx; }
+.balance-num { font-size: 72rpx; font-weight: 800; color: #FF8F70; margin: 8rpx 0; }
+.rule-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18rpx 0; border-bottom: 2rpx solid rgba(35,85,76,.12); font-size: 24rpx;
+}
+.rule-row:last-child { border-bottom: none; }
+.ledger { padding: 12rpx 24rpx; }
+.dot { width: 16rpx; height: 16rpx; border-radius: 50%; margin-right: 18rpx; }
