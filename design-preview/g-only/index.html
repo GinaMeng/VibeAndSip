@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>咖啡工位 · 方案 G 薄荷奶盖 UI 预览</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    transition: background .3s ease;
+  }
+  body[data-scheme="a"] {
+    --bg: #F5F1EA; --paper: #FFFDF9; --card: #FFFFFF;
+    --ink: #3E342D; --muted: #918376; --line: #E9DFD2;
+    --accent: #D98A4E; --accent-ink: #FFFFFF; --accent-soft: #FBECE0;
+    --green: #7E9B84; --green-soft: #E9F1EA; --brown: #8B6B52;
+    --art-coral: #D98A4E; --art-sun: #F0C17A; --art-sky: #8FB8D8;
+    --art-lavender: #B9A6C9; --art-pink: #E4A79E; --art-leaf: #7E9B84;
+    --art-leaf2: #5E8368; --art-cream: #FFF9EE; --art-clay: #C57B5A;
+    --radius: 18px; --radius-sm: 12px; --pill: 999px;
+    --shadow: 0 8px 24px rgba(107,79,58,.07);
+    --border: 1px solid var(--line);
+    --btn-shadow: none;
+    --title-weight: 600;
+  }
+  body[data-scheme="b"] {
+    --bg: #FFF3E6; --paper: #FFFBF5; --card: #FFFFFF;
+    --ink: #4A342B; --muted: #9B7D6E; --line: #F3D8C1;
+    --accent: #FF8C61; --accent-ink: #FFFFFF; --accent-soft: #FFE7D7;
+    --green: #77C39B; --green-soft: #E3F7EC; --brown: #6F4E37;
+    --art-coral: #FF8C61; --art-sun: #FFD873; --art-sky: #7CC4F0;
+    --art-lavender: #C2A6F0; --art-pink: #F4A2C4; --art-leaf: #77C39B;
+    --art-leaf2: #4FAE82; --art-cream: #FFF9EC; --art-clay: #E88C6A;
+    --radius: 26px; --radius-sm: 18px; --pill: 999px;
+    --shadow: 0 6px 0 #F4D5B9, 0 12px 24px rgba(111,78,55,.10);
+    --border: 2px solid var(--line);
+    --btn-shadow: 0 4px 0 #E06E45;
+    --title-weight: 800;
+  }
+  body[data-scheme="c"] {
+    --bg: #F0E9DE; --paper: #FBF7EE; --card: #FFFDF8;
+    --ink: #4A382C; --muted: #958272; --line: #D8C5AD;
+    --accent: #C97B4B; --accent-ink: #FFFFFF; --accent-soft: #F4E2D2;
+    --green: #7CA692; --green-soft: #E5EFE9; --brown: #6B4F3A;
+    --art-coral: #C97B4B; --art-sun: #E2B96F; --art-sky: #8BAFB8;
+    --art-lavender: #A99AB6; --art-pink: #D9948B; --art-leaf: #7CA692;
+    --art-leaf2: #5F8A76; --art-cream: #FBF4E6; --art-clay: #B97556;
+    --radius: 12px; --radius-sm: 8px; --pill: 6px;
+    --shadow: 0 5px 16px rgba(107,79,58,.10);
+    --border: 1px dashed var(--line);
+    --btn-shadow: none;
+    --title-weight: 700;
+  }
+  body[data-scheme="d"] {
+    --bg: #EDF6F3; --paper: #F8FCFA; --card: #FFFFFF;
+    --ink: #1F4A43; --muted: #6F958D; --line: #D5E9E2;
+    --accent: #35A98C; --accent-ink: #FFFFFF; --accent-soft: #DDF3EC;
+    --green: #2B8F77; --green-soft: #DDF3EC; --brown: #2F635A;
+    --art-coral: #FF8F70; --art-sun: #FFD166; --art-sky: #7CC4F0;
+    --art-lavender: #B69CE8; --art-pink: #F4A2C4; --art-leaf: #4ABF8F;
+    --art-leaf2: #2E9B75; --art-cream: #FFF7E8; --art-clay: #E88C6A;
+    --radius: 14px; --radius-sm: 10px; --pill: 999px;
+    --shadow: none;
+    --border: 1px solid var(--line);
+    --btn-shadow: none;
+    --title-weight: 700;
+  }
+  body[data-scheme="e"] {
+    --bg: #F1EEFC; --paper: #FAF8FF; --card: #FFFFFF;
+    --ink: #42376B; --muted: #8E85AE; --line: #E5DFF8;
+    --accent: #927DE8; --accent-ink: #FFFFFF; --accent-soft: #EDE7FF;
+    --green: #54B7A5; --green-soft: #E1F6F1; --brown: #5B4E8C;
+    --art-coral: #F292B8; --art-sun: #FFD98A; --art-sky: #79B6F2;
+    --art-lavender: #927DE8; --art-pink: #F3A9C6; --art-leaf: #54B7A5;
+    --art-leaf2: #3A9B8B; --art-cream: #FFF8F0; --art-clay: #E08CA8;
+    --radius: 28px; --radius-sm: 18px; --pill: 999px;
+    --shadow: 0 10px 28px rgba(146,125,232,.14);
+    --border: 1px solid var(--line);
+    --btn-shadow: 0 6px 16px rgba(146,125,232,.28);
+    --title-weight: 700;
+  }
+  body[data-scheme="f"] {
+    --bg: #F0F0EB; --paper: #F8F8F4; --card: #FFFFFF;
+    --ink: #1E1E1C; --muted: #77776F; --line: #1E1E1C;
+    --accent: #FF6B35; --accent-ink: #FFFFFF; --accent-soft: #FFE5D8;
+    --green: #1E8A5F; --green-soft: #DDF3E8; --brown: #1E1E1C;
+    --art-coral: #FF6B35; --art-sun: #FFD166; --art-sky: #8CC0DE;
+    --art-lavender: #B7B2C9; --art-pink: #F2A69F; --art-leaf: #4FAF82;
+    --art-leaf2: #2E8F66; --art-cream: #FFF7EA; --art-clay: #E07A4F;
+    --radius: 6px; --radius-sm: 4px; --pill: 3px;
+    --shadow: 3px 3px 0 #1E1E1C;
+    --border: 1.5px solid #1E1E1C;
+    --btn-shadow: 3px 3px 0 #1E1E1C;
+    --title-weight: 800;
+  }
+  body[data-scheme="g"] {
+    --bg: #E5F7F1; --paper: #F7FDFB; --card: #FFFFFF;
+    --ink: #23554C; --muted: #6B9F94; --line: #23554C;
+    --accent: #35B896; --accent-ink: #FFFFFF; --accent-soft: #D5F4E9;
+    --green: #2BA583; --green-soft: #D5F4E9; --brown: #23554C;
+    --art-coral: #FF8F70; --art-sun: #FFD166; --art-sky: #7CC4F0;
+    --art-lavender: #B69CE8; --art-pink: #F4A2C4; --art-leaf: #4ABF8F;
+    --art-leaf2: #2E9B75; --art-cream: #FFF7E8; --art-clay: #E88C6A;
+    --radius: 24px; --radius-sm: 16px; --pill: 999px;
+    --shadow: 0 4px 0 #B7E5D6, 0 8px 18px rgba(35,85,76,.09);
+    --border: 2.5px solid #23554C;
+    --btn-shadow: 0 4px 0 #1D8B70;
+    --title-weight: 800;
+  }
+
+  /* 顶部方案选择栏 */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,253,249,.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid #E7DDD0; padding: 14px 28px;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .brand { font-size: 16px; font-weight: 700; color: #3E342D; white-space: nowrap; }
+  .brand small { display: block; font-size: 11px; color: #9A8B7C; font-weight: 400; margin-top: 2px; }
+  .switcher { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sw-btn {
+    border: 1px solid #E2D6C6; background: #fff; color: #6C5A4C;
+    border-radius: 999px; padding: 8px 16px; cursor: pointer;
+    font-size: 13px; font-family: inherit; transition: all .2s;
+  }
+  .sw-btn:hover { border-color: #D98A4E; }
+  .sw-btn.active { background: #3E342D; border-color: #3E342D; color: #fff; }
+  .meta { margin-left: auto; font-size: 12px; color: #8B7C6E; display: flex; align-items: center; gap: 10px; }
+  .swatches { display: flex; gap: 4px; }
+  .swatches i { width: 14px; height: 14px; border-radius: 50%; display: block; border: 1px solid rgba(0,0,0,.08); }
+
+  .intro { max-width: 1420px; margin: 0 auto; padding: 26px 28px 4px; }
+  .intro h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; }
+  .intro p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .tokens { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .token {
+    background: var(--paper); border: var(--border); border-radius: 999px;
+    padding: 6px 14px; font-size: 12px; color: var(--muted);
+    box-shadow: 0 2px 8px rgba(107,79,58,.04);
+  }
+  .token b { color: var(--ink); font-weight: 600; }
+
+  .section-title {
+    max-width: 1420px; margin: 26px auto 0; padding: 0 28px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .section-title h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+  .section-title span { font-size: 12px; color: var(--muted); }
+
+  .gallery {
+    max-width: 1420px; margin: 0 auto; padding: 16px 28px 60px;
+    display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start;
+  }
+  .frame-wrap { width: 300px; }
+  .frame-label {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    margin: 0 0 8px 4px; display: flex; justify-content: space-between;
+  }
+  .frame-label em { font-style: normal; font-weight: 400; font-size: 11px; }
+
+  .phone {
+    width: 300px; height: 700px; border-radius: 34px;
+    background: var(--paper); border: 8px solid #3B312B;
+    box-shadow: 0 16px 34px rgba(62,52,45,.18), inset 0 0 0 1px rgba(255,255,255,.2);
+    overflow: hidden; position: relative; display: flex; flex-direction: column;
+  }
+  body[data-scheme="b"] .phone { border-color: #6F4E37; border-radius: 38px; }
+  body[data-scheme="c"] .phone { border-color: #5C4738; border-radius: 26px; }
+  body[data-scheme="d"] .phone { border-color: #1F4A43; border-radius: 24px; }
+  body[data-scheme="e"] .phone { border-color: #504385; border-radius: 40px; }
+  body[data-scheme="f"] .phone { border-color: #1E1E1C; border-radius: 16px; }
+  body[data-scheme="g"] .phone { border-color: #23554C; border-radius: 40px; }
+  .statusbar {
+    height: 30px; flex: 0 0 30px; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; font-weight: 600; color: var(--ink);
+  }
+  .statusbar .dots { font-size: 10px; letter-spacing: 1px; opacity: .7; }
+  .screen { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: none; }
+  .screen::-webkit-scrollbar { display: none; }
+  .tabbar {
+    height: 52px; flex: 0 0 52px; border-top: var(--border);
+    background: var(--paper); display: flex; align-items: center; justify-content: space-around;
+    padding: 0 6px;
+  }
+  .tabbar div { text-align: center; font-size: 9px; color: var(--muted); line-height: 1.5; }
+  .tabbar div .ic { display: block; font-size: 15px; line-height: 1.2; }
+  .tabbar div.on { color: var(--accent); font-weight: 700; }
+  .adminbar {
+    height: 44px; flex: 0 0 44px; border-top: var(--border);
+    background: var(--paper); display: flex; align-items: center; justify-content: space-around;
+    font-size: 10px; color: var(--muted);
+  }
+  .adminbar div.on { color: var(--accent); font-weight: 700; }
+
+  .pad { padding: 12px 15px; }
+  .card {
+    background: var(--card); border: var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 12px;
+  }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .muted { color: var(--muted); }
+  .tiny { font-size: 10px; }
+  .small { font-size: 11px; }
+  .bold { font-weight: 700; }
+  .h3 { font-size: 14px; font-weight: var(--title-weight); }
+  .h2 { font-size: 17px; font-weight: var(--title-weight); }
+  .accent { color: var(--accent); }
+  .green { color: var(--green); }
+  .mt8 { margin-top: 8px; } .mt12 { margin-top: 12px; } .mt16 { margin-top: 16px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: var(--pill);
+    background: var(--accent-soft); color: var(--brown); font-size: 10px;
+    border: var(--border); white-space: nowrap;
+  }
+  .chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .chip.green { background: var(--green-soft); color: var(--green); border-color: transparent; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--accent); color: var(--accent-ink);
+    border-radius: var(--pill); padding: 10px 14px; font-size: 12px; font-weight: 700;
+    box-shadow: var(--btn-shadow); border: none;
+  }
+  .btn.ghost { background: var(--card); color: var(--brown); border: var(--border); box-shadow: none; }
+  .btn.block { width: 100%; }
+  .divider { height: 1px; background: var(--line); margin: 10px 0; }
+  .bar { height: 6px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+
+  /* 方案差异化装饰 */
+  .only-a, .only-b, .only-c, .only-d, .only-e, .only-f, .only-g { display: none; }
+  body[data-scheme="a"] .only-a { display: block; }
+  body[data-scheme="b"] .only-b { display: block; }
+  body[data-scheme="c"] .only-c { display: block; }
+  body[data-scheme="d"] .only-d { display: block; }
+  body[data-scheme="e"] .only-e { display: block; }
+  body[data-scheme="f"] .only-f { display: block; }
+  body[data-scheme="g"] .only-g { display: block; }
+  body[data-scheme="g"] .screen {
+    background-image: radial-gradient(circle at 10px 10px, rgba(53,184,150,.16) 2.4px, transparent 2.8px),
+                      radial-gradient(circle at 230px 180px, rgba(255,209,102,.16) 3px, transparent 3.5px);
+    background-size: 34px 34px, 68px 68px;
+  }
+  body[data-scheme="g"] .btn {
+    position: relative; overflow: hidden; font-weight: 800;
+  }
+  body[data-scheme="g"] .btn::after {
+    content: ""; position: absolute; top: 2px; left: 12px; right: 12px;
+    height: 5px; border-radius: 99px; background: rgba(255,255,255,.36);
+  }
+  body[data-scheme="g"] .btn.ghost::after { display: none; }
+  body[data-scheme="g"] .chip { border-width: 2px; font-weight: 800; padding: 5px 11px; }
+  body[data-scheme="g"] .chip:not(.on):not(.green) { transform: rotate(-2deg); }
+  body[data-scheme="g"] .tabbar div.on {
+    background: var(--accent-soft); border-radius: 14px; padding: 3px 0;
+    border: 2px solid var(--line);
+  }
+  body[data-scheme="g"] .adminbar div.on {
+    background: var(--accent-soft); border-radius: 12px; padding: 4px 10px;
+  }
+  body[data-scheme="g"] .stamp-art { transform: rotate(-10deg); }
+  body[data-scheme="g"] .h2 { font-size: 18px; }
+  .cute-cloud {
+    position: absolute; height: 14px; border-radius: 99px;
+    background: rgba(255,255,255,.85); border: 2px solid rgba(35,85,76,.18);
+  }
+  .cute-cloud::before {
+    content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%;
+    background: inherit; border: inherit; left: 8px; top: -11px;
+    clip-path: inset(0 0 0 0);
+  }
+  .cute-star { position: absolute; font-size: 15px; color: var(--art-sun); line-height: 1; }
+  body[data-scheme="b"] .screen {
+    background-image: radial-gradient(circle at 12px 12px, rgba(255,140,97,.10) 2px, transparent 2.5px);
+    background-size: 26px 26px;
+  }
+  body[data-scheme="b"] .sticker { transform: rotate(-5deg); }
+  body[data-scheme="c"] .screen {
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(216,197,173,.30) 28px);
+  }
+  body[data-scheme="c"] .tape {
+    position: absolute; width: 54px; height: 16px; background: rgba(224,196,155,.75);
+    top: -7px; left: 50%; transform: translateX(-50%) rotate(-3deg); z-index: 2;
+  }
+  body[data-scheme="d"] .screen {
+    background-image: linear-gradient(90deg, rgba(53,169,140,.045) 1px, transparent 1px),
+                      linear-gradient(0deg, rgba(53,169,140,.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  body[data-scheme="e"] .screen {
+    background-image: radial-gradient(circle at 260px 90px, rgba(146,125,232,.14) 0 44px, transparent 45px),
+                      radial-gradient(circle at 20px 380px, rgba(121,182,242,.13) 0 36px, transparent 37px);
+  }
+  body[data-scheme="e"] .card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FBF9FF 100%);
+  }
+  body[data-scheme="e"] .btn {
+    background: linear-gradient(135deg, #927DE8 0%, #79B6F2 100%);
+  }
+  body[data-scheme="f"] .h2, body[data-scheme="f"] .h3 {
+    letter-spacing: -.02em;
+  }
+  body[data-scheme="f"] .chip.green { border: 1.5px solid var(--green); }
+  body[data-scheme="a"] .hero {
+    background: linear-gradient(135deg, #F7E7D6 0%, #FDF8F1 62%, #E8F0E8 100%);
+  }
+  body[data-scheme="b"] .hero {
+    background: linear-gradient(135deg, #FFE4CE 0%, #FFF7E8 58%, #E3F7EC 100%);
+  }
+  body[data-scheme="c"] .hero {
+    background: linear-gradient(135deg, #F1E3D0 0%, #FBF7EE 65%, #E4EDE6 100%);
+  }
+  body[data-scheme="d"] .hero {
+    background: linear-gradient(160deg, #DDF3EC 0%, #F8FCFA 60%, #E3F0FA 100%);
+  }
+  body[data-scheme="e"] .hero {
+    background: linear-gradient(155deg, #ECE5FF 0%, #FAF8FF 52%, #E4F3FF 100%);
+  }
+  body[data-scheme="f"] .hero {
+    background: linear-gradient(180deg, #FFE5D8 0%, #F8F8F4 54%);
+  }
+  body[data-scheme="g"] .hero {
+    background: linear-gradient(165deg, #D2F4E8 0%, #F7FDFB 58%, #DCEEFF 100%);
+  }
+  .stamp {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 62px; height: 62px; border-radius: 50%; border: 2px dashed var(--accent);
+    color: var(--accent); font-size: 10px; font-weight: 800; line-height: 1.25;
+    transform: rotate(-12deg); background: var(--accent-soft); text-align: center;
+  }
+  body[data-scheme="b"] .stamp { border-style: solid; border-width: 3px; transform: rotate(-10deg) scale(1.1); }
+  body[data-scheme="c"] .stamp { border-radius: 6px; transform: rotate(-8deg); }
+  body[data-scheme="d"] .stamp { border-style: solid; border-width: 1.5px; transform: none; background: var(--card); }
+  body[data-scheme="e"] .stamp { border-style: solid; transform: rotate(0); background: linear-gradient(135deg,#EDE7FF,#E4F3FF); }
+  body[data-scheme="f"] .stamp { border-radius: 3px; border-style: solid; transform: rotate(0); background: var(--accent-soft); }
+
+  .map {
+    position: relative; height: 176px; border-radius: var(--radius);
+    border: var(--border); overflow: hidden; background: #EDF2EA;
+  }
+  body[data-scheme="b"] .map { background: #E7F5EA; }
+  body[data-scheme="c"] .map { background: #EFE8DA; }
+  body[data-scheme="d"] .map { background: #E4F3F0; }
+  body[data-scheme="e"] .map { background: #ECE8FB; }
+  body[data-scheme="f"] .map { background: #F0F0EB; }
+  .map svg { width: 100%; height: 100%; display: block; }
+  .pin {
+    position: absolute; display: flex; align-items: center; gap: 3px;
+    background: var(--card); border: var(--border); border-radius: var(--pill);
+    padding: 3px 7px; font-size: 9px; font-weight: 700; color: var(--ink);
+    box-shadow: 0 3px 8px rgba(0,0,0,.1);
+  }
+  .pin.hot { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pin .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .pin.hot .dot { background: #fff; }
+  .me {
+    position: absolute; width: 14px; height: 14px; border-radius: 50%;
+    background: #5C9BE6; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(92,155,230,.22);
+  }
+  .equip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .equip {
+    background: var(--card); border: var(--border); border-radius: var(--radius-sm);
+    padding: 10px 8px; text-align: center;
+  }
+  .equip.locked { opacity: .72; }
+  .equip .emoji { font-size: 26px; line-height: 1.3; display: block; }
+  .equip .name { font-size: 11px; font-weight: 700; margin-top: 4px; }
+  .equip .cond { font-size: 9px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+  .equal {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 11px;
+  }
+  .equal:last-child { border-bottom: none; }
+  .toggle {
+    width: 34px; height: 19px; border-radius: 99px; background: var(--green);
+    position: relative; flex: 0 0 34px;
+  }
+  .toggle.off { background: #CFC3B6; }
+  .toggle::after {
+    content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%;
+    background: #fff; top: 3px; right: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  }
+  .toggle.off::after { right: auto; left: 3px; }
+  .live-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: #56B980; box-shadow: 0 0 0 3px rgba(86,185,128,.2);
+  }
+  .art-grid {
+    max-width: 1420px; margin: 0 auto; padding: 12px 28px 0;
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .art-card {
+    width: 128px; background: var(--card); border: var(--border);
+    border-radius: var(--radius-sm); box-shadow: var(--shadow);
+    padding: 12px 8px; text-align: center;
+  }
+  .art-card svg { width: 62px; height: 62px; display: block; margin: 0 auto; }
+  .art-card .n { font-size: 11px; font-weight: 700; margin-top: 6px; }
+  .art-card .c { font-size: 9px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+  .svg-icon { width: 20px; height: 20px; display: inline-block; vertical-align: middle; }
+  .svg-sm { width: 26px; height: 26px; display: inline-block; vertical-align: middle; }
+  .svg-lg { width: 48px; height: 48px; display: inline-block; vertical-align: middle; }
+  .stamp-art { width: 76px; height: 76px; margin: 0 auto; transform: rotate(-8deg); }
+  .stamp-art svg { width: 100%; height: 100%; }
+  .desk-art svg { width: 100%; height: 100%; }
+  .note {
+    max-width: 1420px; margin: 0 auto; padding: 0 28px 50px;
+    font-size: 12px; color: var(--muted); line-height: 1.8;
+  }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body data-scheme="a">
+
+<div class="topbar">
+  <div class="brand">咖啡工位 · 方案 G 预览<small>薄荷奶盖｜卡通可爱｜不含交易环节</small></div>
+  <div class="switcher" id="switcher"></div>
+  <div class="meta">
+    <span id="paletteLabel"></span>
+    <span class="swatches" id="swatches"></span>
+  </div>
+</div>
+
+<div class="intro">
+  <h1 id="schemeTitle"></h1>
+  <p id="schemeDesc"></p>
+  <div class="tokens" id="tokens"></div>
+</div>
+
+<div class="section-title"><h2>原创图案与装备</h2><span>自定义 SVG 插画 · 随方案配色自动适配</span></div>
+<div class="art-grid" id="artGallery"></div>
+
+<div class="section-title"><h2>用户端</h2><span>首页 · 城市工位地图 · 打卡成功 · 虚拟工位 · 积分与个人中心</span></div>
+<div class="gallery" id="userGallery"></div>
+
+<div class="section-title"><h2>管理端</h2><span>门店实时状态 · 打卡/积分/装备规则配置</span></div>
+<div class="gallery" id="adminGallery"></div>
+
+<div class="note" id="note"></div>
+
+<script>
+const SCHEMES = {
+  a: {
+    name: '方案 A · 小清新奶油咖',
+    short: 'A 小清新奶油咖',
+    desc: '沿用需求文档的视觉基调：奶油白底、浅咖啡棕与焦糖橙点缀，鼠尾草绿表示「已解锁 / 营业中」。细描边、轻阴影、大留白，安静耐看，适合长时间办公场景。',
+    colors: ['#FBF8F3','#8B6B52','#D98A4E','#7E9B84','#3E342D'],
+    tokens: ['圆角 18px','细线描边','轻阴影','手绘咖啡杯/叶片','清爽留白']
+  },
+  b: {
+    name: '方案 B · 可爱灵动奶盖猫',
+    short: 'B 可爱灵动奶盖猫',
+    desc: '更活泼的游戏化表达：蜜桃橘主色、抹茶绿与奶油黄，贴纸式倾斜徽章、波点底纹、厚描边和弹性投影按钮。强化「集章、解锁、装扮」的成就感，打卡正反馈更强。',
+    colors: ['#FFF9F2','#FF8C61','#77C39B','#FFE29A','#6F4E37'],
+    tokens: ['大圆角 26px','贴纸倾斜徽章','波点底纹','厚描边+弹性按钮','软萌插画']
+  },
+  c: {
+    name: '方案 C · 城市漫游轻手账',
+    short: 'C 城市漫游轻手账',
+    desc: '把「城市办公地图 + 门店集章」做成手账质感：米纸底、虚线边框、胶带与印章元素、横线纸纹。更贴合「发现独立咖啡馆、打卡收集城市工位」的探索感。',
+    colors: ['#FBF7EE','#EADBC8','#C97B4B','#7CA692','#6B4F3A'],
+    tokens: ['虚线边框','和纸胶带','邮票/印章元素','横线纸底纹','拼贴卡片']
+  },
+  d: {
+    name: '方案 D · 薄荷冷萃',
+    short: 'D 薄荷冷萃',
+    desc: '跳出咖啡棕，改用薄荷绿与雾蓝搭配云白底、墨绿文字。无阴影、细网格、利落圆角与清晰分区，偏清爽效率工具感；原创图案与装备采用珊瑚橘、鹅黄、天蓝、薰衣草紫等丰富配色，与清爽界面形成轻盈对比。',
+    colors: ['#F8FCFA','#35A98C','#8BB8E0','#FF8F70','#FFD166'],
+    tokens: ['薄荷绿 + 雾蓝','无阴影扁平','细网格底纹','圆角 14px','多彩原创插画']
+  },
+  e: {
+    name: '方案 E · 蓝莓气泡',
+    short: 'E 蓝莓气泡',
+    desc: '薰衣草紫到天蓝的柔和渐变，配蜜桃粉点缀与奶白紫底；大圆角气泡卡片、柔光投影、渐变按钮，年轻轻盈，适合集章与装扮氛围。',
+    colors: ['#FAF8FF','#927DE8','#79B6F2','#F3A9C6','#42376B'],
+    tokens: ['紫蓝渐变','气泡装饰','大圆角 28px','柔光投影','年轻潮流']
+  },
+  f: {
+    name: '方案 F · 摩登编辑',
+    short: 'F 摩登编辑',
+    desc: '米白 + 墨黑 + 单一亮橘点缀，粗黑描边与硬投影、小圆角、杂志式大标题与强排版节奏。高级利落，弱化可爱感，强调内容与设计感。',
+    colors: ['#F8F8F4','#1E1E1C','#FF6B35','#FFE5D8','#77776F'],
+    tokens: ['黑白 + 亮橘','粗黑描边','硬投影 3px','小圆角 6px','杂志排版']
+  },
+  g: {
+    name: '方案 G · 薄荷奶盖（D 卡通可爱版）',
+    short: 'G 薄荷奶盖',
+    desc: '保留 D 的薄荷绿、雾蓝与多彩原创插画，把整体 UI 改成卡通可爱风：粗描边贴纸卡片、弹跳厚投影、光泽糖果按钮、晃动徽章、奶盖猫吉祥物与星星云朵涂鸦，更活泼有亲和力。',
+    colors: ['#E5F7F1','#35B896','#FF8F70','#FFD166','#23554C'],
+    tokens: ['D 同款薄荷配色','粗描边贴纸卡片','糖果光泽按钮','奶盖猫吉祥物','星星云朵涂鸦']
+  }
+};
+
+/* 原创 SVG 图案与装备插画库（使用 CSS 变量，自动适配 6 套配色） */
+const ART = {
+  logo: (cls='svg-sm') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="5" y="6" width="54" height="52" rx="14" fill="var(--art-sky)" opacity=".28"/>
+    <rect x="12" y="13" width="40" height="22" rx="5" fill="var(--art-cream)" stroke="var(--brown)" stroke-width="2"/>
+    <path d="M32 13v22M12 24h40" stroke="var(--brown)" stroke-width="1.5" opacity=".4"/>
+    <circle cx="45" cy="19" r="3.6" fill="var(--art-sun)"/>
+    <path d="M20 38h20v8a9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9z" fill="var(--art-coral)" stroke="var(--brown)" stroke-width="2.2"/>
+    <path d="M20 42h20" stroke="var(--art-cream)" stroke-width="2"/>
+    <path d="M40 40h3a5 5 0 0 1 0 10h-3" stroke="var(--brown)" stroke-width="2.2"/>
+    <path d="M26 34c2-3-2-5 0-7M33 34c2-3-2-5 0-7" stroke="var(--art-sun)" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>`,
+  cat: (cls='svg-lg') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="32" cy="57" rx="23" ry="3.5" fill="var(--line)"/>
+    <path d="M9 40h16v10a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z" fill="var(--art-clay)" stroke="var(--brown)" stroke-width="2"/>
+    <path d="M9 40c2-5 14-5 16 0z" fill="#FFFFFF" stroke="var(--brown)" stroke-width="2"/>
+    <path d="M31 54V34a13 13 0 0 1 26 0v13a7 7 0 0 1-7 7H38a7 7 0 0 1-7-7z" fill="var(--art-cream)" stroke="var(--brown)" stroke-width="2"/>
+    <path d="M34 28l-1-10 8 6M54 28l1-10-8 6" fill="var(--art-pink)" stroke="var(--brown)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M37 29c2-5 12-5 14 0-2 3-12 3-14 0z" fill="#FFFFFF" stroke="var(--brown)" stroke-width="1.5"/>
+    <circle cx="40" cy="39" r="1.6" fill="var(--brown)"/><circle cx="48" cy="39" r="1.6" fill="var(--brown)"/>
+    <circle cx="36.5" cy="42" r="2" fill="var(--art-pink)" opacity=".8"/><circle cx="51.5" cy="42" r="2" fill="var(--art-pink)" opacity=".8"/>
+    <path d="M43 43q1 2 2 0" stroke="var(--brown)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M35 42h-5M35 45h-5M53 42h5M53 45h5" stroke="var(--brown)" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M32 52h24" stroke="var(--art-sky)" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>`,
+  lamp: (cls='svg-lg') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="32" cy="56" rx="18" ry="3.5" fill="var(--line)"/>
+    <path d="M22 52h20l-3-5H25z" fill="var(--art-coral)" stroke="var(--brown)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M32 47V28" stroke="var(--brown)" stroke-width="2.4"/>
+    <path d="M24 30l-5 16h26l-5-16" fill="var(--art-sun)" opacity=".6"/>
+    <path d="M18 28l6-14h16l6 14z" fill="var(--art-leaf)" stroke="var(--brown)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M24 14h16l2 5H22z" fill="var(--art-sky)" opacity=".75"/>
+    <path d="M22 28h20" stroke="var(--brown)" stroke-width="2"/>
+    <circle cx="32" cy="11" r="2.5" fill="var(--art-sun)" stroke="var(--brown)" stroke-width="1.5"/>
+  </svg>`,
+  keyboard: (cls='svg-lg') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="21" width="52" height="28" rx="6" fill="var(--art-cream)" stroke="var(--brown)" stroke-width="2"/>
+    ${[27,34,41].map((y,ri) => [11,19,27,35].map((x,ci) =>
+      `<rect x="${x}" y="${y}" width="6" height="5" rx="1.2" fill="${(ri+ci)%3===0?'var(--art-sky)':(ri+ci)%3===1?'var(--art-sun)':'var(--art-cream)'}" stroke="var(--brown)" stroke-width="1"/>`
+    ).join('')).join('')}
+    <rect x="43" y="27" width="10" height="12" rx="1.5" fill="var(--art-lavender)" stroke="var(--brown)" stroke-width="1"/>
+    <rect x="11" y="41" width="22" height="5" rx="1.2" fill="var(--art-coral)" stroke="var(--brown)" stroke-width="1"/>
+    <rect x="35" y="41" width="18" height="5" rx="1.2" fill="var(--art-leaf)" stroke="var(--brown)" stroke-width="1"/>
+  </svg>`,
+  plant: (cls='svg-lg') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="32" cy="56" rx="16" ry="3.5" fill="var(--line)"/>
+    <path d="M22 40h20l-3 14H25z" fill="var(--art-clay)" stroke="var(--brown)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M21 39h22v4H21z" fill="var(--art-coral)" stroke="var(--brown)" stroke-width="2"/>
+    <path d="M32 39V18" stroke="var(--art-leaf2)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M32 31C22 31 16 25 17 17c8 0 14 5 15 14z" fill="var(--art-leaf)" stroke="var(--brown)" stroke-width="1.6"/>
+    <path d="M32 27c10 0 16-6 15-14-8 0-14 5-15 14z" fill="var(--art-leaf2)" stroke="var(--brown)" stroke-width="1.6"/>
+    <path d="M32 21c-6-4-5-11 0-14 5 3 6 10 0 14z" fill="var(--art-sun)" stroke="var(--brown)" stroke-width="1.6"/>
+  </svg>`,
+  headphones: (cls='svg-lg') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 36a18 18 0 0 1 36 0" stroke="var(--art-sky)" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="9" y="33" width="11" height="19" rx="5" fill="var(--art-lavender)" stroke="var(--brown)" stroke-width="2"/>
+    <rect x="44" y="33" width="11" height="19" rx="5" fill="var(--art-lavender)" stroke="var(--brown)" stroke-width="2"/>
+    <rect x="12" y="37" width="5" height="11" rx="2.5" fill="var(--art-pink)"/>
+    <rect x="47" y="37" width="5" height="11" rx="2.5" fill="var(--art-pink)"/>
+    <path d="M20 37v11M44 37v11" stroke="var(--brown)" stroke-width="2"/>
+    <path d="M27 15c3-3 7-3 10 0" stroke="var(--art-sun)" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>`,
+  window: (cls='svg-lg') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="6" width="48" height="52" rx="4" fill="var(--art-sky)" stroke="var(--brown)" stroke-width="2"/>
+    <circle cx="45" cy="18" r="6" fill="var(--art-sun)"/>
+    <path d="M14 19c2-3 6-3 8 0 2-2 6-2 7 1H13z" fill="#FFFFFF" opacity=".9"/>
+    <path d="M32 6v52M8 32h48" stroke="var(--brown)" stroke-width="1.8"/>
+    <path d="M10 48l11-11 8 8 9-12 14 15v10H10z" fill="var(--art-leaf)" opacity=".85"/>
+    <path d="M10 52l14-9 10 6 18-8v17H10z" fill="var(--art-leaf2)" opacity=".7"/>
+  </svg>`,
+  skyline: (cls='svg-lg') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="6" width="56" height="52" rx="4" fill="var(--art-sky)" stroke="var(--brown)" stroke-width="2"/>
+    <circle cx="47" cy="18" r="5" fill="var(--art-sun)"/>
+    <path d="M6 58V36h10v22" fill="var(--art-lavender)" stroke="var(--brown)" stroke-width="1.6"/>
+    <path d="M18 58V26h12v32" fill="var(--art-coral)" stroke="var(--brown)" stroke-width="1.6"/>
+    <path d="M32 58V32h10v26" fill="var(--art-cream)" stroke="var(--brown)" stroke-width="1.6"/>
+    <path d="M44 58V22h12v36" fill="var(--art-leaf)" stroke="var(--brown)" stroke-width="1.6"/>
+    <path d="M22 32h3M22 38h3M22 44h3M48 28h3M48 34h3M48 40h3M35 38h3M35 44h3" stroke="var(--art-sun)" stroke-width="1.8"/>
+  </svg>`,
+  stamp: (cls='svg-lg') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="32" r="26" fill="var(--art-cream)" stroke="var(--art-coral)" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <circle cx="32" cy="32" r="19" stroke="var(--art-sun)" stroke-width="1.8"/>
+    <path d="M23 30h16v8a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z" fill="var(--art-leaf)" stroke="var(--brown)" stroke-width="2"/>
+    <path d="M23 37h16" stroke="var(--art-cream)" stroke-width="2"/>
+    <path d="M39 32h2.5a3.5 3.5 0 0 1 0 7H39" stroke="var(--brown)" stroke-width="2"/>
+    <path d="M27 25c1.5-2-1.5-4 0-6M33 25c1.5-2-1.5-4 0-6" stroke="var(--art-coral)" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>`,
+  store: (v=0, cls='svg-sm') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="15" width="48" height="41" rx="5" fill="var(--art-cream)" stroke="var(--brown)" stroke-width="2"/>
+    <path d="M5 15l4-8h46l4 8z" fill="${v===1?'var(--art-sky)':v===2?'var(--art-sun)':'var(--art-coral)'}" stroke="var(--brown)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 7v8M28 7v8M40 7v8M52 7v8" stroke="#FFFFFF" stroke-width="2.4"/>
+    <rect x="14" y="26" width="21" height="18" rx="2" fill="var(--art-sky)" stroke="var(--brown)" stroke-width="1.6"/>
+    <rect x="41" y="27" width="10" height="29" rx="2" fill="var(--art-leaf)" stroke="var(--brown)" stroke-width="1.6"/>
+    <circle cx="24" cy="35" r="3.2" fill="${v===2?'var(--art-coral)':'var(--art-sun)'}"/>
+    <path d="M18 49h14" stroke="var(--brown)" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`,
+  pattern: (kind) => {
+    const bg = 'var(--art-cream)';
+    const defs = {
+      dots: `<pattern id="p1" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="5" cy="5" r="2.6" fill="var(--art-coral)" opacity=".75"/>
+        <circle cx="15" cy="15" r="2.6" fill="var(--art-sky)" opacity=".75"/>
+        <circle cx="15" cy="5" r="1.6" fill="var(--art-sun)"/>
+        <circle cx="5" cy="15" r="1.6" fill="var(--art-leaf)"/></pattern>`,
+      wave: `<pattern id="p2" width="24" height="14" patternUnits="userSpaceOnUse">
+        <path d="M0 7q6-7 12 0t12 0" stroke="var(--art-sky)" stroke-width="2" fill="none"/>
+        <path d="M0 14q6-7 12 0t12 0" stroke="var(--art-coral)" stroke-width="1.4" fill="none" opacity=".7"/></pattern>`,
+      grid: `<pattern id="p3" width="18" height="18" patternUnits="userSpaceOnUse">
+        <path d="M18 0H0v18" stroke="var(--art-leaf)" stroke-width="1" fill="none" opacity=".55"/>
+        <circle cx="9" cy="9" r="2" fill="var(--art-sun)"/></pattern>`,
+      star: `<pattern id="p4" width="22" height="22" patternUnits="userSpaceOnUse">
+        <path d="M8 3l1.4 4.2L13.6 8.6 9.4 10 8 14.2 6.6 10 2.4 8.6 6.6 7.2z" fill="var(--art-sun)"/>
+        <path d="M18 13l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="var(--art-pink)"/>
+        <circle cx="17" cy="5" r="1.4" fill="var(--art-sky)"/></pattern>`
+    };
+    return `<svg viewBox="0 0 62 62" width="62" height="62" xmlns="http://www.w3.org/2000/svg">
+      <defs>${defs[kind]}</defs><rect width="62" height="62" rx="8" fill="${bg}"/>
+      <rect width="62" height="62" rx="8" fill="url(#${kind==='dots'?'p1':kind==='wave'?'p2':kind==='grid'?'p3':'p4'})"/>
+    </svg>`;
+  }
+};
+const EQUIP_ART = [
+  ['cat','奶盖猫摆件','打卡 5 家门店'],
+  ['lamp','复古小台灯','首次打卡'],
+  ['keyboard','机械键盘','打卡 3 次'],
+  ['plant','绿植盆栽','连续打卡 3 天'],
+  ['headphones','降噪耳机','打卡 8 次'],
+  ['window','落地窗背景','解锁 5 家门店'],
+  ['skyline','城市天际线','解锁 10 家门店'],
+  ['stamp','咖啡印章','首次到店打卡']
+];
+
+function bar(inner, tab) {
+  return '<div class="statusbar"><span>9:41</span><span class="dots">●●● ▮</span></div>' + inner + (tab || '');
+}
+function userTab(active) {
+  const items = [
+    ['⌂','首页','home'], ['◉','地图','map'], ['✦','装备','equip'], ['☺','我的','me']
+  ];
+  return '<div class="tabbar">' + items.map(i =>
+    '<div class="' + (i[2]===active ? 'on' : '') + '"><span class="ic">' + i[0] + '</span>' + i[1] + '</div>'
+  ).join('') + '</div>';
+}
+function adminTab(active) {
+  const items = [['▤','门店实时'],['⚙','规则配置'],['◷','打卡记录']];
+  return '<div class="adminbar">' + items.map((i,idx) =>
+    '<div class="' + (i[1]===active?'on':'') + '">' + i[1] + '</div>'
+  ).join('') + '</div>';
+}
+function tape() { return '<div class="tape only-c"></div>'; }
+
+/* 1. 首页 */
+function screenHome() {
+  return bar(
+    '<div class="screen hero pad">' + tape() +
+      '<div class="between">' +
+        '<div><div class="h2">咖啡工位</div><div class="tiny muted mt8">喝一杯，解锁你的移动办公室</div></div>' +
+        ART.logo('svg-lg') +
+      '</div>' +
+      '<div class="only-b sticker" style="position:absolute;right:14px;top:56px">' + ART.cat('svg-icon') + '</div>' +
+      '<div class="only-g" style="position:absolute;right:10px;top:54px;width:48px;height:48px;transform:rotate(9deg)">' + ART.cat('') + '</div>' +
+      '<div class="cute-cloud only-g" style="width:52px;right:52px;top:44px"></div>' +
+      '<div class="cute-star only-g" style="right:96px;top:26px">✦</div>' +
+      '<div class="cute-star only-g" style="left:14px;top:112px;font-size:12px">★</div>' +
+
+      '<div class="card mt16" style="position:relative;overflow:hidden">' +
+        '<div class="between"><span class="chip green">● 当前工位 · 已解锁</span><span class="tiny muted">静安寺</span></div>' +
+        '<div class="row mt12" style="align-items:flex-end">' +
+          '<div style="flex:1"><div class="h3">拾光咖啡 · 静安寺店</div><div class="small muted mt8">靠窗的落地灯位</div>' +
+          '<div class="tiny muted mt8">插座 · WiFi · 安静办公</div></div>' +
+          '<div style="width:56px;height:56px">' + ART.plant('svg-lg') + '</div>' +
+        '</div>' +
+        '<div class="only-c" style="position:absolute;right:8px;top:8px;font-size:9px;color:var(--accent);border:1px solid var(--accent);padding:2px 5px;transform:rotate(8deg)">CHECK IN</div>' +
+      '</div>' +
+
+      '<div class="row mt12" style="gap:8px">' +
+        '<div class="card" style="flex:1;text-align:center;padding:10px 4px"><div class="h3 accent">260</div><div class="tiny muted">我的积分</div></div>' +
+        '<div class="card" style="flex:1;text-align:center;padding:10px 4px"><div class="h3">3</div><div class="tiny muted">已解锁门店</div></div>' +
+        '<div class="card" style="flex:1;text-align:center;padding:10px 4px"><div class="h3">5</div><div class="tiny muted">已拥有装备</div></div>' +
+      '</div>' +
+
+      '<div class="row mt12" style="gap:8px">' +
+        '<div class="btn" style="flex:2">到店打卡</div>' +
+        '<div class="btn ghost" style="flex:1">城市地图</div>' +
+      '</div>' +
+
+      '<div class="card mt16">' +
+        '<div class="between"><span class="h3">今日任务</span><span class="tiny muted">1 / 3 已完成</span></div>' +
+        '<div class="equal"><span>到店手动打卡</span><span class="chip green">+30 已完成</span></div>' +
+        '<div class="equal"><span>安静办公 2 小时</span><span class="chip">+20 进行中</span></div>' +
+        '<div class="equal"><span>打卡 3 家不同门店</span><span class="tiny muted">2 / 3</span></div>' +
+      '</div>' +
+
+      '<div class="card mt12 between">' +
+        '<div class="row"><span style="width:38px;height:38px;display:inline-block">' + ART.window('svg-sm') + '</span><div><div class="h3">我的虚拟工位</div><div class="tiny muted">已摆放 4 件装备</div></div></div>' +
+        '<span class="small accent bold">去布置 ›</span>' +
+      '</div>' +
+    '</div>', userTab('home'));
+}
+
+/* 2. 城市工位地图 */
+function screenMap() {
+  return bar(
+    '<div class="screen pad">' + tape() +
+      '<div class="h2">城市工位地图</div>' +
+      '<div class="card mt12" style="padding:8px 12px"><span class="small muted">🔍 搜索门店 / 商圈 / 工位名</span></div>' +
+      '<div class="row mt8" style="gap:6px;overflow:hidden">' +
+        '<span class="chip on">安静办公</span><span class="chip">有插座</span><span class="chip">有 WiFi</span><span class="chip">适合半天</span>' +
+      '</div>' +
+      '<div class="map mt12">' +
+        '<div class="cute-cloud only-g" style="width:54px;right:14px;top:14px"></div>' +
+        '<div class="cute-star only-g" style="left:16px;top:20px">✦</div>' +
+        '<svg viewBox="0 0 268 176" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect width="268" height="176" fill="transparent"/>' +
+          '<path d="M0 40 Q90 28 268 52 M0 118 Q130 96 268 126 M46 0 Q60 90 34 176 M176 0 Q166 88 198 176" stroke="#D9E1D5" stroke-width="12" fill="none"/>' +
+          '<path d="M0 40 Q90 28 268 52 M0 118 Q130 96 268 126 M46 0 Q60 90 34 176 M176 0 Q166 88 198 176" stroke="#fff" stroke-width="2" fill="none"/>' +
+          '<rect x="78" y="62" width="56" height="38" rx="6" fill="#DCE8DA"/>' +
+          '<rect x="204" y="66" width="46" height="34" rx="6" fill="#DCE8DA"/>' +
+          '<text x="14" y="24" font-size="9" fill="#9AAE9C">静安寺商圈</text>' +
+          '<text x="205" y="160" font-size="9" fill="#9AAE9C">愚园路</text>' +
+        '</svg>' +
+        '<div class="me" style="left:124px;top:88px"></div>' +
+        '<div class="pin hot" style="left:68px;top:42px"><span class="dot"></span>拾光咖啡 120m</div>' +
+        '<div class="pin" style="left:154px;top:96px"><span class="dot"></span>纸飞机 340m</div>' +
+        '<div class="pin" style="left:36px;top:130px"><span class="dot"></span>慢半拍 520m</div>' +
+      '</div>' +
+      '<div class="between mt12"><span class="h3">附近工位</span><span class="tiny muted">3 家可打卡</span></div>' +
+      '<div class="card mt8" style="padding:10px">' +
+        '<div class="row"><div style="width:42px;height:42px;border-radius:12px;overflow:hidden">' + ART.store(0,'svg-lg') + '</div>' +
+        '<div style="flex:1"><div class="h3">拾光咖啡 · 静安寺店</div><div class="tiny muted mt8">120m · 插座 · WiFi · 靠窗</div></div>' +
+        '<div style="text-align:right"><div class="tiny accent bold">+20 积分</div><div class="chip green mt8">已解锁</div></div></div>' +
+      '</div>' +
+      '<div class="card mt8" style="padding:10px">' +
+        '<div class="row"><div style="width:42px;height:42px;border-radius:12px;overflow:hidden">' + ART.store(1,'svg-lg') + '</div>' +
+        '<div style="flex:1"><div class="h3">纸飞机咖啡</div><div class="tiny muted mt8">340m · 安静办公 · 长桌</div></div>' +
+        '<div class="chip mt8">去打卡</div></div>' +
+      '</div>' +
+      '<div class="card mt8" style="padding:10px;opacity:.65">' +
+        '<div class="row"><div style="width:42px;height:42px;border-radius:12px;overflow:hidden;opacity:.7">' + ART.store(2,'svg-lg') + '</div>' +
+        '<div style="flex:1"><div class="h3">慢半拍 Coffee</div><div class="tiny muted mt8">暂停合作，暂不可打卡</div></div>' +
+        '<div class="chip">查看</div></div>' +
+      '</div>' +
+    '</div>', userTab('map'));
+}
+
+/* 3. 打卡成功 */
+function screenCheckinSuccess() {
+  return bar(
+    '<div class="screen pad" style="background:linear-gradient(180deg,var(--accent-soft) 0%,var(--paper) 46%)">' + tape() +
+      '<div style="text-align:center;padding-top:14px">' +
+        '<div class="only-g" style="position:absolute;left:18px;top:70px;width:46px;height:46px;transform:rotate(-12deg)">' + ART.cat('') + '</div>' +
+        '<div class="only-g" style="position:absolute;right:18px;top:78px;width:40px;height:40px;transform:rotate(14deg)">' + ART.lamp('') + '</div>' +
+        '<div class="cute-star only-g" style="left:94px;top:42px">✦</div>' +
+        '<div class="cute-star only-g" style="right:66px;top:52px;font-size:12px">★</div>' +
+        '<div class="stamp-art">' + ART.stamp('') + '</div>' +
+        '<div class="h2 mt12">打卡成功</div>' +
+        '<div class="small muted mt8">拾光咖啡 · 静安寺店 · 靠窗的落地灯位</div>' +
+        '<div class="chip mt8">解锁工位：靠窗的落地灯位</div>' +
+      '</div>' +
+      '<div class="card mt16" style="text-align:center;padding:16px">' +
+        '<div class="tiny muted">本次打卡获得</div>' +
+        '<div style="font-size:30px;font-weight:800;color:var(--accent);margin-top:2px">+30 <span style="font-size:12px">积分</span></div>' +
+        '<div class="only-b small muted">' + ART.cat('svg-icon') + ' 奶盖猫为你鼓掌！</div>' +
+      '</div>' +
+      '<div class="row mt12" style="gap:8px">' +
+        '<div class="card" style="flex:1;text-align:center;padding:12px 4px"><div class="h3">2 天</div><div class="tiny muted">连续打卡</div></div>' +
+        '<div class="card" style="flex:1;text-align:center;padding:12px 4px"><div class="h3">4 枚</div><div class="tiny muted">咖啡印章</div></div>' +
+        '<div class="card" style="flex:1;text-align:center;padding:12px 4px"><div class="h3">3 / 20</div><div class="tiny muted">城市工位</div></div>' +
+      '</div>' +
+      '<div class="card mt12">' +
+        '<div class="between"><span class="h3">今日任务进度</span><span class="tiny accent bold">1 / 3</span></div>' +
+        '<div class="bar mt8"><i style="width:33%"></i></div>' +
+        '<div class="tiny muted mt8">再完成「安静办公 2 小时」可得 +20 积分</div>' +
+      '</div>' +
+      '<div class="btn block mt16">去布置工位</div>' +
+      '<div class="btn ghost block mt8">查看积分明细</div>' +
+    '</div>', '');
+}
+
+/* 4. 虚拟工位布置 */
+function screenWorkspace() {
+  return bar(
+    '<div class="screen pad">' + tape() +
+      '<div class="between"><span class="h2">虚拟工位</span><span class="chip green">已解锁 3 / 20</span></div>' +
+      '<div class="card mt12" style="padding:0;overflow:hidden;position:relative">' +
+        '<div style="height:132px;background:linear-gradient(180deg,var(--accent-soft),var(--green-soft));display:flex;align-items:center;justify-content:center;position:relative">' +
+          '<div class="desk-art" style="width:96px;height:96px;opacity:.9">' + ART.window('') + '</div>' +
+          '<span class="desk-art" style="position:absolute;left:12px;bottom:6px;width:50px;height:50px">' + ART.lamp('') + '</span>' +
+          '<span class="desk-art" style="position:absolute;left:68px;bottom:6px;width:44px;height:44px">' + ART.plant('') + '</span>' +
+          '<span class="desk-art" style="position:absolute;right:66px;bottom:6px;width:52px;height:52px">' + ART.keyboard('') + '</span>' +
+          '<span class="desk-art" style="position:absolute;right:10px;bottom:6px;width:52px;height:52px">' + ART.cat('') + '</span>' +
+          '<div class="only-b sticker" style="position:absolute;top:8px;right:10px;font-size:10px;font-weight:800;color:var(--accent)">✨ 布置中</div>' +
+          '<div class="only-c" style="position:absolute;top:8px;left:10px;font-size:9px;color:var(--brown);border:1px solid var(--brown);padding:2px 6px">MY DESK · 01</div>' +
+          '<div class="only-f" style="position:absolute;top:8px;left:10px;font-size:9px;font-weight:800;letter-spacing:.08em">DESK / 01</div>' +
+          '<div class="cute-star only-g" style="left:12px;top:10px">✦</div>' +
+          '<div class="cute-star only-g" style="right:12px;top:12px;font-size:12px">★</div>' +
+          '<div class="cute-cloud only-g" style="width:48px;right:18px;top:30px;opacity:.7"></div>' +
+          '<div class="only-d" style="position:absolute;top:8px;left:10px;font-size:9px;letter-spacing:.08em;color:var(--green)">MY WORKSPACE</div>' +
+        '</div>' +
+        '<div class="between" style="padding:10px 12px"><span class="small bold">靠窗的落地灯位</span><span class="tiny muted">已摆放 4 件</span></div>' +
+      '</div>' +
+      '<div class="row mt12" style="gap:6px">' +
+        '<span class="chip on">我的装备</span><span class="chip">工位背景</span><span class="chip">门店徽章</span>' +
+      '</div>' +
+      '<div class="equip-grid mt12">' +
+        [['cat','奶盖猫摆件','已摆放',false],['lamp','复古小台灯','已摆放',false],
+         ['keyboard','机械键盘','已摆放',false],['plant','绿植盆栽','连续打卡 3 天',false],
+         ['headphones','降噪耳机','打卡 8 次解锁',true],['skyline','城市天际线','解锁 10 家门店',true]]
+        .map(e => '<div class="equip '+(e[3]?'locked':'')+'"><span class="emoji">' + ART[e[0]]('svg-lg') + '</span>' +
+          '<div class="name">'+e[1]+'</div><div class="cond '+(e[3]?'':'accent')+'">'+e[2]+'</div></div>').join('') +
+      '</div>' +
+      '<div class="between mt12">' +
+        '<div><div class="tiny muted">已选择 4 件装备</div><div class="tiny muted">点击装备可摆放 / 收起</div></div>' +
+        '<div class="btn">保存布置</div>' +
+      '</div>' +
+    '</div>', userTab('equip'));
+}
+
+/* 5. 积分明细 */
+function screenPoints() {
+  const rows = [
+    [ART.stamp('svg-icon'),'到店手动打卡','今天 10:24','+30'],
+    [ART.store(0,'svg-icon'),'首次解锁新门店','今天 10:24','+20'],
+    [ART.window('svg-icon'),'完成安静办公任务','昨天 15:10','+20'],
+    [ART.plant('svg-icon'),'兑换绿植盆栽','12月24日','-100'],
+    [ART.lamp('svg-icon'),'连续打卡 3 天','12月23日','+30']
+  ];
+  return bar(
+    '<div class="screen pad">' + tape() +
+      '<div class="between"><span class="h2">积分明细</span><span class="chip">规则说明 ›</span></div>' +
+      '<div class="card mt12" style="text-align:center;padding:18px;background:linear-gradient(135deg,var(--accent-soft),var(--card))">' +
+        '<div class="tiny muted">当前可用积分</div>' +
+        '<div style="font-size:34px;font-weight:800;color:var(--accent)">260</div>' +
+        '<div class="tiny muted">累计获得 360 · 累计使用 100</div>' +
+      '</div>' +
+      '<div class="card mt12">' +
+        '<div class="h3">积分规则</div>' +
+        '<div class="equal"><span>到店手动打卡</span><span class="accent bold">+30 / 次</span></div>' +
+        '<div class="equal"><span>首次解锁新门店</span><span class="accent bold">+20 / 店</span></div>' +
+        '<div class="equal"><span>连续打卡 3 天</span><span class="accent bold">额外 +30</span></div>' +
+        '<div class="equal"><span>安静办公 2 小时</span><span class="accent bold">+20 / 次</span></div>' +
+      '</div>' +
+      '<div class="h3 mt16">收支记录</div>' +
+      '<div class="card mt8" style="padding:6px 12px">' +
+        rows.map(r => '<div class="equal"><div class="row"><span>'+r[0]+'</span><div><div class="bold">'+r[1]+'</div><div class="tiny muted">'+r[2]+'</div></div></div>' +
+          '<span class="bold '+(r[3][0]==='+'?'accent':'muted')+'">'+r[3]+'</span></div>').join('') +
+      '</div>' +
+      '<div class="tiny muted mt12" style="text-align:center">积分仅用于平台内装备、背景与徽章解锁，不可提现、不可转让</div>' +
+    '</div>', userTab('me'));
+}
+
+/* 6. 个人中心 */
+function screenProfile() {
+  const menu = [
+    ['📍','我的打卡与印章','12 次'],
+    ['✦','装备库与徽章','5 件'],
+    ['⏱️','任务中心','进行中 2'],
+    ['📖','积分规则与有效期',''],
+    ['💬','客服与反馈',''],
+    ['📄','用户协议 / 隐私政策',''],
+    ['⚙️','账号注销','']
+  ];
+  return bar(
+    '<div class="screen pad">' + tape() +
+      '<div class="h2">我的</div>' +
+      '<div class="card mt12 row">' +
+        '<div style="width:50px;height:50px;border-radius:50%;background:var(--accent-soft);overflow:hidden">' + ART.cat('svg-lg') + '</div>' +
+        '<div style="flex:1"><div class="h3">移动办公的小林</div><div class="tiny muted mt8">Lv.3 城市漫游者</div></div>' +
+        '<span class="chip green" style="transform:rotate(4deg)">打卡 12 天</span>' +
+      '</div>' +
+      '<div class="row mt12" style="gap:8px">' +
+        '<div class="card" style="flex:1;text-align:center;padding:12px 4px"><div class="h3 accent">260</div><div class="tiny muted">积分</div></div>' +
+        '<div class="card" style="flex:1;text-align:center;padding:12px 4px"><div class="h3">3</div><div class="tiny muted">已解锁门店</div></div>' +
+        '<div class="card" style="flex:1;text-align:center;padding:12px 4px"><div class="h3">5</div><div class="tiny muted">已拥有装备</div></div>' +
+      '</div>' +
+      '<div class="card mt12" style="padding:6px 12px">' +
+        menu.map(m => '<div class="equal"><div class="row"><span>'+m[0]+'</span><span>'+m[1]+'</span></div><span class="tiny muted">'+m[2]+' ›</span></div>').join('') +
+      '</div>' +
+      '<div class="tiny muted mt16" style="text-align:center">咖啡工位 · 喝一杯，解锁你的移动办公室</div>' +
+    '</div>', userTab('me'));
+}
+
+/* 7. 管理端 · 店铺实时状态 */
+function screenAdminStores() {
+  const stores = [
+    ['拾光咖啡 · 静安寺店','营业中','今日打卡 18','刚刚',true],
+    ['纸飞机咖啡','营业中','今日打卡 12','3 分钟前',true],
+    ['慢半拍 Coffee','暂停合作','今日打卡 0','8 分钟前',false],
+    ['窗边咖啡 · 愚园路店','营业中','今日打卡 9','11 分钟前',true]
+  ];
+  return bar(
+    '<div class="screen pad">' +
+      '<div class="between"><div><div class="h2">门店实时看板</div><div class="tiny muted mt8"><span class="live-dot"></span> 实时同步 · 修改即时生效</div></div>' +
+      '<span class="chip green">管理员</span></div>' +
+      '<div class="only-g" style="position:absolute;right:14px;top:52px;width:32px;height:32px;opacity:.9">' + ART.stamp('') + '</div>' +
+      '<div class="row mt12" style="gap:8px">' +
+        '<div class="card" style="flex:1;text-align:center;padding:10px 4px"><div class="h3 green">12</div><div class="tiny muted">营业中</div></div>' +
+        '<div class="card" style="flex:1;text-align:center;padding:10px 4px"><div class="h3">2</div><div class="tiny muted">暂停合作</div></div>' +
+        '<div class="card" style="flex:1;text-align:center;padding:10px 4px"><div class="h3 accent">48</div><div class="tiny muted">今日打卡</div></div>' +
+      '</div>' +
+      '<div class="card mt12" style="padding:8px 12px"><span class="small muted">🔍 搜索门店 / 状态筛选</span></div>' +
+      '<div class="between mt12"><span class="h3">门店状态</span><span class="tiny muted">开关即更新用户端</span></div>' +
+      '<div class="card mt8" style="padding:4px 12px">' +
+        stores.map(s => '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
+          '<div class="between"><div><div class="bold small">'+s[0]+'</div>' +
+          '<div class="tiny muted mt8">'+s[2]+' · 更新于 '+s[3]+'</div></div>' +
+          '<div class="row" style="gap:6px"><span class="chip '+(s[4]?'green':'')+'">'+s[1]+'</span><div class="toggle '+(s[4]?'':'off')+'"></div></div></div>' +
+        '</div>').join('') +
+      '</div>' +
+      '<div class="card mt12">' +
+        '<div class="h3">实时动态</div>' +
+        '<div class="tiny muted mt8">· 拾光咖啡 更新为「营业中」· 刚刚</div>' +
+        '<div class="tiny muted mt8">· 窗边咖啡 新增「有插座」标签 · 11 分钟前</div>' +
+      '</div>' +
+    '</div>', adminTab('门店实时'));
+}
+
+/* 8. 管理端 · 规则配置 */
+function screenAdminRules() {
+  return bar(
+    '<div class="screen pad">' +
+      '<div class="between"><div><div class="h2">规则配置</div><div class="tiny muted mt8">打卡 · 积分 · 装备，保存后即时生效</div></div>' +
+      '<span class="chip green"><span class="live-dot"></span> 已同步</span></div>' +
+      '<div class="row mt12" style="gap:6px"><span class="chip on">打卡规则</span><span class="chip">积分规则</span><span class="chip">装备配置</span></div>' +
+      '<div class="card mt12">' +
+        '<div class="h3">打卡方式</div>' +
+        '<div class="equal"><span>地理围栏内手动打卡</span><div class="toggle"></div></div>' +
+        '<div class="equal"><span>围栏半径</span><span class="accent bold">200 m ›</span></div>' +
+        '<div class="equal"><span>同一门店打卡频率</span><span class="bold">每日 1 次 ›</span></div>' +
+        '<div class="equal"><span>安静办公任务时长</span><span class="bold">120 分钟 ›</span></div>' +
+      '</div>' +
+      '<div class="card mt12">' +
+        '<div class="between"><span class="h3">积分规则</span><span class="tiny accent bold">+ 新增</span></div>' +
+        '<div class="equal"><span>到店手动打卡</span><span class="accent bold">+30 ›</span></div>' +
+        '<div class="equal"><span>首次解锁新门店</span><span class="accent bold">+20 ›</span></div>' +
+        '<div class="equal"><span>连续打卡 3 天</span><span class="accent bold">+30 ›</span></div>' +
+        '<div class="equal"><span>安静办公任务</span><span class="accent bold">+20 ›</span></div>' +
+      '</div>' +
+      '<div class="card mt12">' +
+        '<div class="between"><span class="h3">装备解锁条件</span><span class="tiny accent bold">+ 新增</span></div>' +
+        '<div class="equal"><span class="row">' + ART.cat('svg-icon') + ' 奶盖猫摆件</span><span class="tiny muted">打卡 5 家门店 ›</span></div>' +
+        '<div class="equal"><span class="row">' + ART.lamp('svg-icon') + ' 复古小台灯</span><span class="tiny muted">首次打卡 ›</span></div>' +
+        '<div class="equal"><span class="row">' + ART.keyboard('svg-icon') + ' 机械键盘</span><span class="tiny muted">打卡 3 次 ›</span></div>' +
+        '<div class="equal"><span class="row">' + ART.plant('svg-icon') + ' 绿植盆栽</span><span class="tiny muted">连续打卡 3 天 ›</span></div>' +
+      '</div>' +
+      '<div class="btn block mt12">保存并同步到用户端</div>' +
+    '</div>', adminTab('规则配置'));
+}
+
+const USER_SCREENS = [
+  ['首页','咖啡卡/杯数等交易信息已移除',screenHome],
+  ['城市工位地图','筛选 · 门店状态',screenMap],
+  ['打卡成功页','积分 · 印章 · 城市收集',screenCheckinSuccess],
+  ['虚拟工位布置','装备 · 背景 · 徽章',screenWorkspace],
+  ['积分明细','收支流水 · 规则公示',screenPoints],
+  ['个人中心','无订单/咖啡卡入口',screenProfile]
+];
+const ADMIN_SCREENS = [
+  ['门店实时状态','管理员开关即时同步',screenAdminStores],
+  ['打卡 / 积分 / 装备规则','配置即生效',screenAdminRules]
+];
+
+function render(key) {
+  const s = SCHEMES[key];
+  document.body.dataset.scheme = key;
+  document.getElementById('schemeTitle').textContent = s.name;
+  document.getElementById('schemeDesc').textContent = s.desc;
+  document.getElementById('paletteLabel').textContent = '主色板';
+  document.getElementById('swatches').innerHTML = s.colors.map(c => '<i style="background:'+c+'"></i>').join('');
+  document.getElementById('tokens').innerHTML = s.tokens.map(t => '<span class="token">'+t+'</span>').join('');
+  const groups = [['g']];
+  document.getElementById('switcher').innerHTML = groups.map(g =>
+    '<span style="display:inline-flex;gap:8px">' + g.map(k =>
+      '<button class="sw-btn '+(k===key?'active':'')+'" data-k="'+k+'">'+SCHEMES[k].short+'</button>'
+    ).join('') + '</span>'
+  ).join('<span style="color:#D6C9BA;align-self:center">|</span>');
+  document.querySelectorAll('.sw-btn').forEach(b => b.onclick = () => render(b.dataset.k));
+
+  document.getElementById('artGallery').innerHTML =
+    [['品牌标识','咖啡杯 + 工位窗', ART.logo('')],
+     ['门店封面','手绘咖啡馆门头', ART.store(0,'')],
+     ['咖啡印章','打卡成功徽章', ART.stamp('')]]
+    .map(a => '<div class="art-card">' + a[2] + '<div class="n">'+a[0]+'</div><div class="c">'+a[1]+'</div></div>').join('') +
+    EQUIP_ART.map(e => '<div class="art-card">' + ART[e[0]]('') + '<div class="n">'+e[1]+'</div><div class="c">'+e[2]+'</div></div>').join('') +
+    [['dots','咖啡豆波点'],['wave','轻波浪纹'],['grid','细网格'],['star','星点纹']]
+    .map(p => '<div class="art-card">' + ART.pattern(p[0]) + '<div class="n">'+p[1]+'</div><div class="c">原创底纹</div></div>').join('');
+
+  const frame = ([label, sub, fn]) =>
+    '<div class="frame-wrap"><div class="frame-label"><span>'+label+'</span><em>'+sub+'</em></div><div class="phone">'+fn()+'</div></div>';
+  document.getElementById('userGallery').innerHTML = USER_SCREENS.map(frame).join('');
+  document.getElementById('adminGallery').innerHTML = ADMIN_SCREENS.map(frame).join('');
+
+  document.getElementById('note').innerHTML =
+    '<b>本轮范围与设计说明：</b>' +
+    '① 交易链路（套餐、购买、支付、订单、咖啡券、核销码、商家核销端、结算、退款）全部不出现，也不留入口占位；' +
+    '② 打卡仅保留「进入门店地理围栏后手动打卡」，原需求中与核销/购买绑定的装备解锁条件已改为打卡/门店收集类条件；' +
+    '③ 管理端支持管理员实时开关门店营业/暂停合作状态、调整门店标签与打卡/积分/装备规则，保存后同步至用户端；' +
+    '④ 品牌标识、门店封面、咖啡印章、8 件虚拟装备与 4 款底纹均为原创 SVG 图案，D / G 采用珊瑚橘/鹅黄/天蓝/薰衣草紫等多彩配色，其余方案自动适配各自色系；' +
+    '⑤ 本页为已确认落地的 G 薄荷奶盖方案：在 D 的薄荷配色上将整体 UI 卡通可爱化（粗描边、厚投影、糖果按钮、奶盖猫吉祥物与星星云朵涂鸦）；' +
+    '⑥ 微信小程序代码已按本方案实现，仓库：https://github.com/GinaMeng/VibeAndSip';
+}
+render('g');
+</script>
+</body>
+</html>

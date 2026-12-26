@@ -2,13 +2,13 @@
  * data/*.json 是仓库内的规范数据源（用户、咖啡馆资料、规则、装备、打卡与积分流水）。
  * 运行时修改写入本地 storage 实现即时同步，并可通过 exportData() 导出为 JSON 提交回 GitHub。
  */
-const bundledStores = require('../data/stores.json')
-const bundledUsers = require('../data/users.json')
-const bundledEquipment = require('../data/equipment.json')
-const bundledRules = require('../data/rules.json')
-const bundledTasks = require('../data/tasks.json')
-const bundledCheckins = require('../data/checkins.json')
-const bundledPoints = require('../data/points.json')
+const bundledStores = require('../data/stores.js')
+const bundledUsers = require('../data/users.js')
+const bundledEquipment = require('../data/equipment.js')
+const bundledRules = require('../data/rules.js')
+const bundledTasks = require('../data/tasks.js')
+const bundledCheckins = require('../data/checkins.js')
+const bundledPoints = require('../data/points.js')
 const geo = require('./geo.js')
 
 const STORAGE_KEY = 'coffee_workstation_state_v1'
